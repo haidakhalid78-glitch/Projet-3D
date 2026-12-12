@@ -1,5 +1,6 @@
 import os
 import sys
+import html
 from datetime import datetime
 
 def get_project_config(idea):
@@ -69,6 +70,7 @@ def generate_report():
         project_idea = "Projet 3D Personnalisé"
 
     config = get_project_config(project_idea)
+    project_idea_display = html.escape(project_idea)
     generation_time = datetime.now().strftime("%d/%m/%Y à %H:%M:%S")
 
     # Géométries 3D Three.js adaptées selon l'idée
@@ -137,7 +139,7 @@ def generate_report():
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Dashboard 3D : {project_idea}</title>
+    <title>Dashboard 3D : {project_idea_display}</title>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
     <style>
         :root {{ --primary: #3b82f6; --bg: #f8fafc; --card-bg: #ffffff; --text: #1e293b; --subtext: #64748b; }}
@@ -168,9 +170,14 @@ def generate_report():
         <div style="font-size: 0.85rem; color: #64748b;">⏱️ Généré le : <b>{generation_time}</b></div>
     </div>
 
+    <div class="card" style="border-left:4px solid #d97706;">
+        <strong>⚠️ Visualisation conceptuelle uniquement.</strong>
+        <p>Ce rapport ne génère pas de fichier CAD/STL et ne constitue pas un plan de fabrication certifié. Les dimensions, matériaux et réglages sont indicatifs. Vérifiez la géométrie, les tolérances, la résistance et les paramètres dans votre logiciel CAO/trancheur avant toute impression ou utilisation réelle.</p>
+    </div>
+
     <div class="card">
         <h2>Visualiseur du Projet</h2>
-        <p><b>Nom du projet :</b> <span class="badge">{project_idea}</span></p>
+        <p><b>Nom du projet :</b> <span class="badge">{project_idea_display}</span></p>
         <p><b>Matériau recommandé :</b> <b>{config['material']}</b></p>
         <div id="viewer-container"></div>
         <p style="text-align:center; font-size:0.85rem; color:#64748b; margin-top: 10px;">💡 Glissez avec la souris ou au doigt pour faire pivoter le modèle 3D.</p>
@@ -199,7 +206,7 @@ def generate_report():
         <h2>🛠️ Checklist de Fabrication</h2>
         <div class="progress-bar"><div id="progress" class="progress-fill"></div></div>
         <ul>
-            <li><input type="checkbox" onchange="updateProgress()"> Préparation du design 3D pour : {project_idea}</li>
+            <li><input type="checkbox" onchange="updateProgress()"> Préparation du design 3D pour : {project_idea_display}</li>
             <li><input type="checkbox" onchange="updateProgress()"> Calibration du plateau et vérification du Z-Offset.</li>
             <li><input type="checkbox" onchange="updateProgress()"> Lancement du Slicing avec le matériau {config['material']}.</li>
             <li><input type="checkbox" onchange="updateProgress()"> Contrôle qualité final et assemblage.</li>
